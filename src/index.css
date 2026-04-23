@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@import "react-datepicker/dist/react-datepicker.css";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", serif;
+
+  --color-az: #1a56db;
+  --color-az2: #2563eb;
+  --color-az3: #dbeafe;
+  --color-az4: #eff6ff;
+  --color-mr: #0f172a;
+  --color-gz: #64748b;
+  --color-gz2: #94a3b8;
+  --color-cr: #f8faff;
+  --color-cr2: #e2e8f0;
+  --color-dou: #f59e0b;
+}
+
+@layer base {
+  body {
+    @apply bg-cr text-mr font-sans;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-semibold text-sm cursor-pointer transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply bg-az text-white hover:bg-az2 hover:-translate-y-0.5 shadow-lg shadow-az/20;
+  }
+  .btn-outline {
+    @apply bg-transparent text-az border-2 border-az hover:bg-az3;
+  }
+  .btn-danger {
+    @apply bg-red-50 text-red-600 border border-red-200 hover:bg-red-100;
+  }
+  .card {
+    @apply bg-white rounded-2xl border border-black/5 overflow-hidden shadow-sm;
+  }
+  .input {
+    @apply w-full px-4 py-2.5 bg-cr border-2 border-cr2 rounded-xl text-sm outline-none transition-all focus:border-az focus:bg-white focus:ring-4 focus:ring-az/10;
+  }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.9) translateY(16px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-pop {
+  animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
